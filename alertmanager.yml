@@ -1,0 +1,15 @@
+route:
+  group_by: ['alertname']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 3h
+  receiver: 'n8n'
+
+receivers:
+- name: 'n8n'
+  webhook_configs:
+  - url: 'https://10.0.0.110:5678/webhook/75d65504-1451-4517-bc84-803d7c15373c'
+    http_config:
+      tls_config:
+        insecure_skip_verify: true
+    send_resolved: true

@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: servers
+    file_sd_configs:
+      - files:
+        - 'targets.json'
+  - job_name: containers
+    static_configs:
+      - targets: ['cadvisor:8080']
+        labels:
+          hostname: server1_containers
+  - job_name: servers_process
+    static_configs:
+      - targets: ['process-exporter:9256']
+        labels:
+          hostname: server1_process 
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - "alertmanager:9093"
+
+rule_files:
+  - "alert_rules.yml"
